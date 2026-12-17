@@ -11,7 +11,7 @@ Detailed derivations live in [`notes/`](notes/).
 
 | # | Phase | Status |
 |---|-------|--------|
-| 1 | Physics: predicted kinematic dipole from first principles | in progress |
+| 1 | Physics: predicted kinematic dipole from first principles | done |
 | 2 | Data: quasar catalogue and sample selection | not started |
 | 3 | Sky map: equal-area pixelisation and counts | not started |
 | 4 | Estimator: fitting a dipole to the counts | not started |
@@ -90,5 +90,56 @@ $$
 Since $\cos\theta' > \cos\theta$, every source appears shifted *toward* the
 direction of motion. The shift is largest side-on and zero dead ahead or behind.
 
-**Next:** how these two effects change the *number of sources counted* per unit
-solid angle in a flux-limited survey.
+## 4. From kinematics to counts: the Ellis–Baldwin formula
+
+Derived in [`notes/ellis-baldwin.md`](notes/ellis-baldwin.md).
+
+**Aberration (density).** Sources keep their identity but their rings of sky are
+squeezed ahead and stretched behind. With $\mu = \cos\theta$ and
+$d\Omega = 2\pi\,d\mu$, conservation of sources gives
+
+$$
+n'(\theta') = \bar N\,\frac{d\mu}{d\mu'} = \bar N\,(1 + 2\beta\cos\theta')
+$$
+
+The density change depends on the *gradient* of the shift
+$\Delta\mu = \beta(1-\mu^2)$, not its size: the shift is largest side-on but the
+density there is unchanged.
+
+**Doppler boosting (flux limit).** The survey only keeps sources brighter than
+$S_\text{lim}$. With power-law counts
+
+$$
+N(>S) \propto S^{-x}
+$$
+
+brightening every source by a fraction $\varepsilon$ is equivalent to lowering the
+limit, and the counts change by a factor $1 + x\,\varepsilon$.
+
+**How much brighter.** For a power-law spectrum $S_\nu \propto \nu^{-\alpha}$
+observed at a fixed frequency,
+
+$$
+S' = \delta^{\,1+\alpha}\,S \approx \bigl[1 + (1+\alpha)\,\beta\cos\theta\bigr]\,S
+$$
+
+The "1" comes from photon energy ($\times\delta$), arrival rate ($\times\delta$)
+and bandwidth ($\div\delta$); the "$\alpha$" from sampling the rest-frame spectrum
+at $\nu/\delta$.
+
+**Result.** Multiplying and keeping first order in $\beta$:
+
+$$
+\boxed{\;D_\text{pred} = \bigl[\,2 + x\,(1+\alpha)\,\bigr]\,\beta\;}
+$$
+
+| Term | Expression | Value for $x=1.9,\ \alpha=1.26$ |
+|------|-----------|------|
+| Aberration | $2\beta$ | 0.0025 |
+| Doppler boost | $x\beta$ | 0.0023 |
+| Spectral shift | $x\alpha\beta$ | 0.0029 |
+| **Total** | | **≈ 0.0077** |
+
+Direction: the same as the CMB dipole. $x$ and $\alpha$ depend on the sample, so
+they will be **measured from our own catalogue** (phase 2), not assumed. For
+comparison, radio surveys ($x\approx1$, $\alpha\approx0.75$) predict $D\approx0.0046$.
