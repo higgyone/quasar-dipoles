@@ -113,3 +113,68 @@ $$
 
 With $x = 1.9$, $\alpha = 1.26$, $\beta = 1.23\times10^{-3}$:
 $D_\text{pred} \approx 6.29\,\beta \approx 0.0077$.
+
+## 5. Reading the three terms
+
+| Term | Physical cause |
+|------|----------------|
+| $2\beta$ | Aberration: sources crowd together ahead |
+| $x\beta$ | Doppler boost makes each source brighter; $x$ converts brightening into extra counts at the flux limit |
+| $x\alpha\beta$ | The Doppler shift moves brighter, lower-frequency light into the fixed observing band; $x$ again converts it to counts |
+
+**Picture for $x\beta$ (tennis-ball machine).** Run toward a machine firing balls:
+each ball hits harder (photon energy $\times\delta$) and they arrive more often
+(rate $\times\delta$), but flux *density* is per unit frequency and the band has
+stretched ($\div\delta$). Net brightening $\delta$. This happens even for a flat
+spectrum.
+
+**Picture for $x\alpha\beta$ (sliding spectrum).** Draw the spectrum as a downward
+slope, bright at low frequency for $\alpha>0$. The survey looks through a fixed
+frequency window. Our motion slides the spectrum to higher frequency, so the
+window now sees light that started further down in frequency, where the source
+is brighter. A steeper slope (bigger $\alpha$) gives a bigger gain.
+
+In both cases $x$ means the same thing: how many extra sources per fractional
+brightening, because brightening lifts faint sources over the survey limit.
+
+## 6. More on the counts slope $x$
+
+**Definition at the limit.**
+
+$$
+x = -\left.\frac{d\ln N(>S)}{d\ln S}\right|_{S=S_\text{lim}}
+$$
+
+Lower the flux limit by 1% and the count rises by $x$%. Only the local slope at
+the cutoff matters, since the boost only moves sources across that threshold;
+$N(>S)$ need not be a power law everywhere.
+
+**Euclidean toy model: $x = 3/2$.** Identical sources of luminosity $L$, uniform
+number density $n$, static flat space. Flux $S = L/4\pi r^2$, so sources brighter
+than $S$ lie within $r(S) = \sqrt{L/4\pi S}$:
+
+$$
+N(>S) = \tfrac{4}{3}\pi\,n\,r(S)^3 \;\propto\; S^{-3/2} .
+$$
+
+Real populations differ: a spread of luminosities, expansion and curvature (flux
+falls faster than $1/r^2$ at high redshift), and evolution (quasars were more
+common in the past). WISE quasars give $x \approx 1.9$.
+
+If the toy model held at all fluxes, $N(>S)\to\infty$ as $S\to0$: Olbers' paradox
+seen from the counting side. Real counts flatten at faint fluxes because the
+Universe has a finite age and expands.
+
+**Complete survey: $x = 0$.** If the survey already sees every source, nothing
+waits below the limit, $N(>S)$ is flat at the cutoff, and only aberration
+remains: $D = 2\beta$.
+
+**Magnitude form (how we will measure it).** WISE reports magnitudes,
+$m = -2.5\log_{10}S + \text{const}$. Then
+
+$$
+x = 2.5\,\left.\frac{d\log_{10}N(<m)}{dm}\right|_{m=m_\text{lim}} .
+$$
+
+Recipe: count sources with $W1 < m_\text{lim}$ and with
+$W1 < m_\text{lim} - \Delta m$ (e.g. $\Delta m = 0.05$) and take the slope.
